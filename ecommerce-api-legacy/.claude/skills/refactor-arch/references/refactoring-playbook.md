@@ -398,6 +398,10 @@ task = db.session.get(Task, task_id)
 Cuidado: trocar `utcnow()` por data com fuso quebra comparação com valores sem fuso vindos do banco e
 muda o texto da resposta. Confirme a troca rodando com avisos de deprecação ativados.
 
+Dependência deprecated que exige subir versão major: troque só se instalação, boot e endpoints
+passarem de verdade. Pacote com binário nativo pode instalar e falhar no boot por falta de uma versão
+da biblioteca do sistema. Nesse caso, mantenha a versão atual e registre o motivo em Pending.
+
 ## T-17 — Constantes e nomes expressivos
 
 Antes:

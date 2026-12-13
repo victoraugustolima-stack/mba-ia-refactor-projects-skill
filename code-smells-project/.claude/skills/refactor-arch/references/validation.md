@@ -10,7 +10,10 @@ Objetivo: provar que a aplicação refatorada responde como a original. "Compila
 - **Runtime ausente na máquina** (ex.: projeto Node sem `node`): use um container oficial da linguagem
   se houver Docker. Caso o volume montado apareça vazio dentro do container, copie os arquivos com
   `docker cp`. Não instale runtimes globalmente sem autorização.
-- **Porta ocupada**: não encerre o processo alheio. Use outra porta.
+- **Cópia feita no macOS para um container**: arquivos `._*` podem ir junto e confundir linters e
+  contagens. Ignore-os ou copie com `COPYFILE_DISABLE=1`.
+- **Porta ocupada**: não encerre o processo alheio. Use outra porta. Chame a aplicação por `127.0.0.1`,
+  porque `localhost` pode resolver para IPv6 e cair em outro processo na mesma porta.
 - Se for impossível executar, diga isso no resultado e marque ✗. Nunca presuma que funcionaria.
 
 ## 2. Baseline (antes de editar)
@@ -30,6 +33,8 @@ Objetivo: provar que a aplicação refatorada responde como a original. "Compila
 2. Rode o mesmo roteiro e compare com o baseline.
 3. Classifique cada diferença:
    - **correção intencional**, ligada a um achado do relatório → liste em Intentional Contract Changes;
+   - **não prevista no Contract Impact, mas correta** → liste à parte, para o usuário saber que surgiu
+     na implementação;
    - **regressão** → corrija e rode tudo de novo, do banco limpo.
 4. Teste o que a refatoração introduziu: token administrativo ausente, errado e certo; aspas e `' OR 1=1`
    nos campos de texto; rollback de escrita com falha no meio; senha antiga ainda autenticando.

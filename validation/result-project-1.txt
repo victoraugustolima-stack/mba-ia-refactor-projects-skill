@@ -1,0 +1,39 @@
+DIFF  GET /health  
+        body.db_path: removido (era 'loja.db')
+        body.debug: removido (era True)
+        body.secret_key: removido (era 'minha-chave-super-secreta-123')
+DIFF  GET /produtos/busca?preco_min=abc  
+        status: 500 -> 400
+        body.erro: "could not convert string to float: 'abc'" -> 'preco_min deve ser um número'
+DIFF  GET /produtos/busca?q=%27%20OR%201%3D1%20--  
+        status: 500 -> 200
+        body.dados: novo ([])
+        body.erro: removido (era 'incomplete input')
+        body.sucesso: novo (True)
+        body.total: novo (0)
+DIFF  POST /produtos  {"nome": "Livro D'Ávila", "preco": 10.5, "estoque": 5, "categoria": "livros"}
+        status: 500 -> 201
+        body.dados: novo ({'id': 12})
+        body.erro: removido (era 'near "Ávila": syntax error')
+        body.mensagem: novo ('Produto criado')
+        body.sucesso: novo (True)
+DIFF  GET /usuarios  
+        body.dados[0].senha: removido (era 'admin123')
+        body.dados[1].senha: removido (era '123456')
+        body.dados[2].senha: removido (era 'senha123')
+DIFF  GET /usuarios/1  
+        body.dados.senha: removido (era 'admin123')
+DIFF  POST /login  {"email": "admin@loja.com' --", "senha": "x"}
+        status: 200 -> 401
+        body.dados: removido (era {'email': 'admin@loja.com', 'id': 1, 'nome': 'Admin', 'tipo': 'admin'})
+        body.erro: novo ('Email ou senha inválidos')
+        body.mensagem: removido (era 'Login OK')
+        body.sucesso: 'True' -> 'False'
+DIFF  POST /admin/query  {"sql": "SELECT COUNT(*) AS n FROM produtos"}
+        body.dados[0].n: '10' -> '11'
+DIFF  GET /health  
+        body.db_path: removido (era 'loja.db')
+        body.debug: removido (era True)
+        body.secret_key: removido (era 'minha-chave-super-secreta-123')
+
+44/53 respostas idênticas ao original; 9 com diferença

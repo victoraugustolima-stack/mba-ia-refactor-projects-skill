@@ -1,0 +1,189 @@
+[
+ {
+  "request": "GET /api/admin/financial-report",
+  "sent": null,
+  "status": 200,
+  "body": [
+   {
+    "course": "Docker",
+    "revenue": 0,
+    "students": []
+   },
+   {
+    "course": "Clean Architecture",
+    "revenue": 997,
+    "students": [
+     {
+      "student": "Leonan",
+      "paid": 997
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "request": "POST /api/checkout",
+  "sent": {
+   "usr": "Gui",
+   "eml": "gui@fullcycle.com.br",
+   "pwd": "senhaforte",
+   "c_id": 2,
+   "card": "4111222233334444"
+  },
+  "status": 200,
+  "body": {
+   "msg": "Sucesso",
+   "enrollment_id": 2
+  }
+ },
+ {
+  "request": "POST /api/checkout",
+  "sent": {
+   "usr": "João",
+   "eml": "joao@teste.com",
+   "pwd": "123",
+   "c_id": 1,
+   "card": "5111222233334444"
+  },
+  "status": 400,
+  "body": "Pagamento recusado"
+ },
+ {
+  "request": "POST /api/checkout",
+  "sent": {
+   "usr": "João"
+  },
+  "status": 400,
+  "body": "Bad Request"
+ },
+ {
+  "request": "POST /api/checkout",
+  "sent": {
+   "usr": "Gui",
+   "eml": "gui@fullcycle.com.br",
+   "pwd": "senhaforte",
+   "c_id": 999,
+   "card": "4111222233334444"
+  },
+  "status": 404,
+  "body": "Curso não encontrado"
+ },
+ {
+  "request": "POST /api/checkout",
+  "sent": {
+   "usr": "Gui",
+   "eml": "gui@fullcycle.com.br",
+   "pwd": "senhaforte",
+   "c_id": 1,
+   "card": "4111222233334444"
+  },
+  "status": 200,
+  "body": {
+   "msg": "Sucesso",
+   "enrollment_id": 3
+  }
+ },
+ {
+  "request": "POST /api/checkout",
+  "sent": {
+   "usr": "Leonan",
+   "eml": "leonan@fullcycle.com.br",
+   "pwd": "123",
+   "c_id": 2,
+   "card": "4000"
+  },
+  "status": 200,
+  "body": {
+   "msg": "Sucesso",
+   "enrollment_id": 4
+  }
+ },
+ {
+  "request": "GET /api/admin/financial-report",
+  "sent": null,
+  "status": 200,
+  "body": [
+   {
+    "course": "Clean Architecture",
+    "revenue": 1994,
+    "students": [
+     {
+      "student": "Leonan",
+      "paid": 997
+     },
+     {
+      "student": "Gui",
+      "paid": 997
+     }
+    ]
+   },
+   {
+    "course": "Docker",
+    "revenue": 994,
+    "students": [
+     {
+      "student": "Gui",
+      "paid": 497
+     },
+     {
+      "student": "Leonan",
+      "paid": 497
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "request": "DELETE /api/users/1",
+  "sent": null,
+  "status": 200,
+  "body": "Usuário deletado, mas as matrículas e pagamentos ficaram sujos no banco."
+ },
+ {
+  "request": "DELETE /api/users/999",
+  "sent": null,
+  "status": 200,
+  "body": "Usuário deletado, mas as matrículas e pagamentos ficaram sujos no banco."
+ },
+ {
+  "request": "GET /api/admin/financial-report",
+  "sent": null,
+  "status": 200,
+  "body": [
+   {
+    "course": "Clean Architecture",
+    "revenue": 1994,
+    "students": [
+     {
+      "student": "Unknown",
+      "paid": 997
+     },
+     {
+      "student": "Gui",
+      "paid": 997
+     }
+    ]
+   },
+   {
+    "course": "Docker",
+    "revenue": 994,
+    "students": [
+     {
+      "student": "Gui",
+      "paid": 497
+     },
+     {
+      "student": "Unknown",
+      "paid": 497
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "request": "GET /nao-existe",
+  "sent": null,
+  "status": 404,
+  "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /nao-existe</pre>\n</body>\n</html>\n"
+ }
+]

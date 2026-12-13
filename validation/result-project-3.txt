@@ -1,0 +1,19 @@
+DIFF  GET /tasks/search?priority=abc  
+        status: 500 -> 400
+        body: '<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server enc' -> "{'error': 'Prioridade inválida'}"
+DIFF  GET /users/1  
+        body.password: removido (era '81dc9bdb52d04dc20036dbd8313ed055')
+DIFF  POST /users  {"name": "Ana", "email": "ana@x.com", "password": "abc123"}
+        body.password: removido (era 'e99a18c428cb38d5f260853678922e03')
+DIFF  POST /login  {"email": "joao@email.com", "password": "1234"}
+        body.token: 'fake-jwt-token-1' -> '<token assinado>'
+        body.user.password: removido (era '81dc9bdb52d04dc20036dbd8313ed055')
+DIFF  POST /login  {"email": "ana@x.com", "password": "abc123"}
+        body.token: 'fake-jwt-token-4' -> '<token assinado>'
+        body.user.password: removido (era 'e99a18c428cb38d5f260853678922e03')
+DIFF  PUT /users/4  {"name": "Ana 2", "password": "nova1", "active": false}
+        body.password: removido (era '3bc340da2adeac26295e0d41f3a35b83')
+DIFF  GET /nao-existe  
+        body: '<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the' -> "{'error': 'Not Found'}"
+
+64/71 respostas idênticas ao original; 7 com diferença

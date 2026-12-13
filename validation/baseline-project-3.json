@@ -1,0 +1,1337 @@
+[
+ {
+  "request": "GET /",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "message": "Task Manager API",
+   "version": "1.0"
+  }
+ },
+ {
+  "request": "GET /health",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "status": "ok",
+   "timestamp": "<ts>"
+  }
+ },
+ {
+  "request": "GET /tasks",
+  "sent": null,
+  "status": 200,
+  "body": [
+   {
+    "category_id": 1,
+    "category_name": "Backend",
+    "created_at": "<ts>",
+    "description": "Adicionar autenticação real com JWT",
+    "due_date": "<ts>",
+    "id": 1,
+    "overdue": true,
+    "priority": 1,
+    "status": "pending",
+    "tags": [],
+    "title": "Implementar autenticação JWT",
+    "updated_at": "<ts>",
+    "user_id": 1,
+    "user_name": "João Silva"
+   },
+   {
+    "category_id": 2,
+    "category_name": "Frontend",
+    "created_at": "<ts>",
+    "description": "Tela de login responsiva",
+    "due_date": "<ts>",
+    "id": 2,
+    "overdue": false,
+    "priority": 2,
+    "status": "in_progress",
+    "tags": [],
+    "title": "Criar tela de login",
+    "updated_at": "<ts>",
+    "user_id": 2,
+    "user_name": "Maria Santos"
+   },
+   {
+    "category_id": 3,
+    "category_name": "DevOps",
+    "created_at": "<ts>",
+    "description": "Pipeline com GitHub Actions",
+    "due_date": null,
+    "id": 3,
+    "overdue": false,
+    "priority": 2,
+    "status": "done",
+    "tags": [
+     "devops",
+     "ci",
+     "github"
+    ],
+    "title": "Configurar CI/CD",
+    "updated_at": "<ts>",
+    "user_id": 3,
+    "user_name": "Pedro Oliveira"
+   },
+   {
+    "category_id": 4,
+    "category_name": "Bug",
+    "created_at": "<ts>",
+    "description": "Filtro não funciona com caracteres especiais",
+    "due_date": "<ts>",
+    "id": 4,
+    "overdue": true,
+    "priority": 1,
+    "status": "pending",
+    "tags": [],
+    "title": "Corrigir bug no filtro de busca",
+    "updated_at": "<ts>",
+    "user_id": 1,
+    "user_name": "João Silva"
+   },
+   {
+    "category_id": 1,
+    "category_name": "Backend",
+    "created_at": "<ts>",
+    "description": "Endpoints retornam todos os registros",
+    "due_date": "<ts>",
+    "id": 5,
+    "overdue": false,
+    "priority": 3,
+    "status": "pending",
+    "tags": [],
+    "title": "Adicionar paginação na API",
+    "updated_at": "<ts>",
+    "user_id": 1,
+    "user_name": "João Silva"
+   },
+   {
+    "category_id": 1,
+    "category_name": "Backend",
+    "created_at": "<ts>",
+    "description": "Cobertura mínima de 80%",
+    "due_date": null,
+    "id": 6,
+    "overdue": false,
+    "priority": 2,
+    "status": "pending",
+    "tags": [],
+    "title": "Escrever testes unitários",
+    "updated_at": "<ts>",
+    "user_id": 2,
+    "user_name": "Maria Santos"
+   },
+   {
+    "category_id": 1,
+    "category_name": "Backend",
+    "created_at": "<ts>",
+    "description": "Gerar documentação automática",
+    "due_date": null,
+    "id": 7,
+    "overdue": false,
+    "priority": 4,
+    "status": "cancelled",
+    "tags": [],
+    "title": "Documentar API com Swagger",
+    "updated_at": "<ts>",
+    "user_id": 3,
+    "user_name": "Pedro Oliveira"
+   },
+   {
+    "category_id": 1,
+    "category_name": "Backend",
+    "created_at": "<ts>",
+    "description": "Melhorar organização dos models",
+    "due_date": null,
+    "id": 8,
+    "overdue": false,
+    "priority": 3,
+    "status": "in_progress",
+    "tags": [
+     "refactor",
+     "tech-debt"
+    ],
+    "title": "Refatorar models",
+    "updated_at": "<ts>",
+    "user_id": 2,
+    "user_name": "Maria Santos"
+   },
+   {
+    "category_id": 3,
+    "category_name": "DevOps",
+    "created_at": "<ts>",
+    "description": "Prometheus + Grafana",
+    "due_date": "<ts>",
+    "id": 9,
+    "overdue": false,
+    "priority": 4,
+    "status": "pending",
+    "tags": [],
+    "title": "Configurar monitoramento",
+    "updated_at": "<ts>",
+    "user_id": 3,
+    "user_name": "Pedro Oliveira"
+   },
+   {
+    "category_id": 1,
+    "category_name": "Backend",
+    "created_at": "<ts>",
+    "description": "Usar marshmallow ou pydantic",
+    "due_date": null,
+    "id": 10,
+    "overdue": false,
+    "priority": 3,
+    "status": "pending",
+    "tags": [
+     "improvement",
+     "validation"
+    ],
+    "title": "Melhorar validações de input",
+    "updated_at": "<ts>",
+    "user_id": 1,
+    "user_name": "João Silva"
+   }
+  ]
+ },
+ {
+  "request": "GET /tasks/1",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "category_id": 1,
+   "created_at": "<ts>",
+   "description": "Adicionar autenticação real com JWT",
+   "due_date": "<ts>",
+   "id": 1,
+   "overdue": true,
+   "priority": 1,
+   "status": "pending",
+   "tags": [],
+   "title": "Implementar autenticação JWT",
+   "updated_at": "<ts>",
+   "user_id": 1
+  }
+ },
+ {
+  "request": "GET /tasks/999",
+  "sent": null,
+  "status": 404,
+  "body": {
+   "error": "Task não encontrada"
+  }
+ },
+ {
+  "request": "GET /tasks/stats",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "cancelled": 1,
+   "completion_rate": 10.0,
+   "done": 1,
+   "in_progress": 2,
+   "overdue": 2,
+   "pending": 6,
+   "total": 10
+  }
+ },
+ {
+  "request": "GET /tasks/search?q=bug",
+  "sent": null,
+  "status": 200,
+  "body": [
+   {
+    "category_id": 4,
+    "created_at": "<ts>",
+    "description": "Filtro não funciona com caracteres especiais",
+    "due_date": "<ts>",
+    "id": 4,
+    "priority": 1,
+    "status": "pending",
+    "tags": [],
+    "title": "Corrigir bug no filtro de busca",
+    "updated_at": "<ts>",
+    "user_id": 1
+   }
+  ]
+ },
+ {
+  "request": "GET /tasks/search?status=pending&priority=1&user_id=1",
+  "sent": null,
+  "status": 200,
+  "body": [
+   {
+    "category_id": 1,
+    "created_at": "<ts>",
+    "description": "Adicionar autenticação real com JWT",
+    "due_date": "<ts>",
+    "id": 1,
+    "priority": 1,
+    "status": "pending",
+    "tags": [],
+    "title": "Implementar autenticação JWT",
+    "updated_at": "<ts>",
+    "user_id": 1
+   },
+   {
+    "category_id": 4,
+    "created_at": "<ts>",
+    "description": "Filtro não funciona com caracteres especiais",
+    "due_date": "<ts>",
+    "id": 4,
+    "priority": 1,
+    "status": "pending",
+    "tags": [],
+    "title": "Corrigir bug no filtro de busca",
+    "updated_at": "<ts>",
+    "user_id": 1
+   }
+  ]
+ },
+ {
+  "request": "GET /tasks/search?priority=abc",
+  "sent": null,
+  "status": 500,
+  "body": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n"
+ },
+ {
+  "request": "POST /tasks",
+  "sent": {
+   "title": "Nova task",
+   "priority": 2,
+   "user_id": 1,
+   "category_id": 1,
+   "due_date": "2020-01-01",
+   "tags": [
+    "a",
+    "b"
+   ]
+  },
+  "status": 201,
+  "body": {
+   "category_id": 1,
+   "created_at": "<ts>",
+   "description": "",
+   "due_date": "<ts>",
+   "id": 11,
+   "priority": 2,
+   "status": "pending",
+   "tags": [
+    "a",
+    "b"
+   ],
+   "title": "Nova task",
+   "updated_at": "<ts>",
+   "user_id": 1
+  }
+ },
+ {
+  "request": "POST /tasks",
+  "sent": {
+   "title": "Mínima"
+  },
+  "status": 201,
+  "body": {
+   "category_id": null,
+   "created_at": "<ts>",
+   "description": "",
+   "due_date": null,
+   "id": 12,
+   "priority": 3,
+   "status": "pending",
+   "tags": [],
+   "title": "Mínima",
+   "updated_at": "<ts>",
+   "user_id": null
+  }
+ },
+ {
+  "request": "POST /tasks",
+  "sent": {},
+  "status": 400,
+  "body": {
+   "error": "Dados inválidos"
+  }
+ },
+ {
+  "request": "POST /tasks",
+  "sent": {
+   "description": "x"
+  },
+  "status": 400,
+  "body": {
+   "error": "Título é obrigatório"
+  }
+ },
+ {
+  "request": "POST /tasks",
+  "sent": {
+   "title": "ab"
+  },
+  "status": 400,
+  "body": {
+   "error": "Título muito curto"
+  }
+ },
+ {
+  "request": "POST /tasks",
+  "sent": {
+   "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "status": 400,
+  "body": {
+   "error": "Título muito longo"
+  }
+ },
+ {
+  "request": "POST /tasks",
+  "sent": {
+   "title": "abc",
+   "status": "zzz"
+  },
+  "status": 400,
+  "body": {
+   "error": "Status inválido"
+  }
+ },
+ {
+  "request": "POST /tasks",
+  "sent": {
+   "title": "abc",
+   "priority": 9
+  },
+  "status": 400,
+  "body": {
+   "error": "Prioridade deve ser entre 1 e 5"
+  }
+ },
+ {
+  "request": "POST /tasks",
+  "sent": {
+   "title": "abc",
+   "user_id": 999
+  },
+  "status": 404,
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ {
+  "request": "POST /tasks",
+  "sent": {
+   "title": "abc",
+   "category_id": 999
+  },
+  "status": 404,
+  "body": {
+   "error": "Categoria não encontrada"
+  }
+ },
+ {
+  "request": "POST /tasks",
+  "sent": {
+   "title": "abc",
+   "due_date": "01/01/2020"
+  },
+  "status": 400,
+  "body": {
+   "error": "Formato de data inválido. Use YYYY-MM-DD"
+  }
+ },
+ {
+  "request": "PUT /tasks/11",
+  "sent": {
+   "status": "done",
+   "title": "Editada",
+   "tags": "x,y",
+   "due_date": null
+  },
+  "status": 200,
+  "body": {
+   "category_id": 1,
+   "created_at": "<ts>",
+   "description": "",
+   "due_date": null,
+   "id": 11,
+   "priority": 2,
+   "status": "done",
+   "tags": [
+    "x",
+    "y"
+   ],
+   "title": "Editada",
+   "updated_at": "<ts>",
+   "user_id": 1
+  }
+ },
+ {
+  "request": "PUT /tasks/11",
+  "sent": {
+   "title": "ab"
+  },
+  "status": 400,
+  "body": {
+   "error": "Título muito curto"
+  }
+ },
+ {
+  "request": "PUT /tasks/11",
+  "sent": {
+   "status": "zzz"
+  },
+  "status": 400,
+  "body": {
+   "error": "Status inválido"
+  }
+ },
+ {
+  "request": "PUT /tasks/11",
+  "sent": {
+   "priority": 0
+  },
+  "status": 400,
+  "body": {
+   "error": "Prioridade deve ser entre 1 e 5"
+  }
+ },
+ {
+  "request": "PUT /tasks/11",
+  "sent": {
+   "user_id": 999
+  },
+  "status": 404,
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ {
+  "request": "PUT /tasks/11",
+  "sent": {
+   "due_date": "zzz"
+  },
+  "status": 400,
+  "body": {
+   "error": "Formato de data inválido"
+  }
+ },
+ {
+  "request": "PUT /tasks/11",
+  "sent": {},
+  "status": 400,
+  "body": {
+   "error": "Dados inválidos"
+  }
+ },
+ {
+  "request": "PUT /tasks/999",
+  "sent": {
+   "title": "abc"
+  },
+  "status": 404,
+  "body": {
+   "error": "Task não encontrada"
+  }
+ },
+ {
+  "request": "GET /tasks/11",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "category_id": 1,
+   "created_at": "<ts>",
+   "description": "",
+   "due_date": null,
+   "id": 11,
+   "overdue": false,
+   "priority": 2,
+   "status": "done",
+   "tags": [
+    "x",
+    "y"
+   ],
+   "title": "Editada",
+   "updated_at": "<ts>",
+   "user_id": 1
+  }
+ },
+ {
+  "request": "DELETE /tasks/12",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "message": "Task deletada com sucesso"
+  }
+ },
+ {
+  "request": "DELETE /tasks/12",
+  "sent": null,
+  "status": 404,
+  "body": {
+   "error": "Task não encontrada"
+  }
+ },
+ {
+  "request": "GET /users",
+  "sent": null,
+  "status": 200,
+  "body": [
+   {
+    "active": true,
+    "created_at": "<ts>",
+    "email": "joao@email.com",
+    "id": 1,
+    "name": "João Silva",
+    "role": "admin",
+    "task_count": 5
+   },
+   {
+    "active": true,
+    "created_at": "<ts>",
+    "email": "maria@email.com",
+    "id": 2,
+    "name": "Maria Santos",
+    "role": "user",
+    "task_count": 3
+   },
+   {
+    "active": true,
+    "created_at": "<ts>",
+    "email": "pedro@email.com",
+    "id": 3,
+    "name": "Pedro Oliveira",
+    "role": "manager",
+    "task_count": 3
+   }
+  ]
+ },
+ {
+  "request": "GET /users/1",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "active": true,
+   "created_at": "<ts>",
+   "email": "joao@email.com",
+   "id": 1,
+   "name": "João Silva",
+   "password": "81dc9bdb52d04dc20036dbd8313ed055",
+   "role": "admin",
+   "tasks": [
+    {
+     "category_id": 1,
+     "created_at": "<ts>",
+     "description": "Adicionar autenticação real com JWT",
+     "due_date": "<ts>",
+     "id": 1,
+     "priority": 1,
+     "status": "pending",
+     "tags": [],
+     "title": "Implementar autenticação JWT",
+     "updated_at": "<ts>",
+     "user_id": 1
+    },
+    {
+     "category_id": 4,
+     "created_at": "<ts>",
+     "description": "Filtro não funciona com caracteres especiais",
+     "due_date": "<ts>",
+     "id": 4,
+     "priority": 1,
+     "status": "pending",
+     "tags": [],
+     "title": "Corrigir bug no filtro de busca",
+     "updated_at": "<ts>",
+     "user_id": 1
+    },
+    {
+     "category_id": 1,
+     "created_at": "<ts>",
+     "description": "Endpoints retornam todos os registros",
+     "due_date": "<ts>",
+     "id": 5,
+     "priority": 3,
+     "status": "pending",
+     "tags": [],
+     "title": "Adicionar paginação na API",
+     "updated_at": "<ts>",
+     "user_id": 1
+    },
+    {
+     "category_id": 1,
+     "created_at": "<ts>",
+     "description": "Usar marshmallow ou pydantic",
+     "due_date": null,
+     "id": 10,
+     "priority": 3,
+     "status": "pending",
+     "tags": [
+      "improvement",
+      "validation"
+     ],
+     "title": "Melhorar validações de input",
+     "updated_at": "<ts>",
+     "user_id": 1
+    },
+    {
+     "category_id": 1,
+     "created_at": "<ts>",
+     "description": "",
+     "due_date": null,
+     "id": 11,
+     "priority": 2,
+     "status": "done",
+     "tags": [
+      "x",
+      "y"
+     ],
+     "title": "Editada",
+     "updated_at": "<ts>",
+     "user_id": 1
+    }
+   ]
+  }
+ },
+ {
+  "request": "GET /users/999",
+  "sent": null,
+  "status": 404,
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ {
+  "request": "GET /users/1/tasks",
+  "sent": null,
+  "status": 200,
+  "body": [
+   {
+    "created_at": "<ts>",
+    "description": "Adicionar autenticação real com JWT",
+    "due_date": "<ts>",
+    "id": 1,
+    "overdue": true,
+    "priority": 1,
+    "status": "pending",
+    "title": "Implementar autenticação JWT"
+   },
+   {
+    "created_at": "<ts>",
+    "description": "Filtro não funciona com caracteres especiais",
+    "due_date": "<ts>",
+    "id": 4,
+    "overdue": true,
+    "priority": 1,
+    "status": "pending",
+    "title": "Corrigir bug no filtro de busca"
+   },
+   {
+    "created_at": "<ts>",
+    "description": "Endpoints retornam todos os registros",
+    "due_date": "<ts>",
+    "id": 5,
+    "overdue": false,
+    "priority": 3,
+    "status": "pending",
+    "title": "Adicionar paginação na API"
+   },
+   {
+    "created_at": "<ts>",
+    "description": "Usar marshmallow ou pydantic",
+    "due_date": null,
+    "id": 10,
+    "overdue": false,
+    "priority": 3,
+    "status": "pending",
+    "title": "Melhorar validações de input"
+   },
+   {
+    "created_at": "<ts>",
+    "description": "",
+    "due_date": null,
+    "id": 11,
+    "overdue": false,
+    "priority": 2,
+    "status": "done",
+    "title": "Editada"
+   }
+  ]
+ },
+ {
+  "request": "GET /users/999/tasks",
+  "sent": null,
+  "status": 404,
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ {
+  "request": "POST /users",
+  "sent": {
+   "name": "Ana",
+   "email": "ana@x.com",
+   "password": "abc123"
+  },
+  "status": 201,
+  "body": {
+   "active": true,
+   "created_at": "<ts>",
+   "email": "ana@x.com",
+   "id": 4,
+   "name": "Ana",
+   "password": "e99a18c428cb38d5f260853678922e03",
+   "role": "user"
+  }
+ },
+ {
+  "request": "POST /users",
+  "sent": {
+   "name": "Ana",
+   "email": "ana@x.com",
+   "password": "abc123"
+  },
+  "status": 409,
+  "body": {
+   "error": "Email já cadastrado"
+  }
+ },
+ {
+  "request": "POST /users",
+  "sent": {
+   "email": "b@x.com",
+   "password": "abc123"
+  },
+  "status": 400,
+  "body": {
+   "error": "Nome é obrigatório"
+  }
+ },
+ {
+  "request": "POST /users",
+  "sent": {
+   "name": "B",
+   "password": "abc123"
+  },
+  "status": 400,
+  "body": {
+   "error": "Email é obrigatório"
+  }
+ },
+ {
+  "request": "POST /users",
+  "sent": {
+   "name": "B",
+   "email": "b@x.com"
+  },
+  "status": 400,
+  "body": {
+   "error": "Senha é obrigatória"
+  }
+ },
+ {
+  "request": "POST /users",
+  "sent": {
+   "name": "B",
+   "email": "zzz",
+   "password": "abc123"
+  },
+  "status": 400,
+  "body": {
+   "error": "Email inválido"
+  }
+ },
+ {
+  "request": "POST /users",
+  "sent": {
+   "name": "B",
+   "email": "b@x.com",
+   "password": "abc"
+  },
+  "status": 400,
+  "body": {
+   "error": "Senha deve ter no mínimo 4 caracteres"
+  }
+ },
+ {
+  "request": "POST /users",
+  "sent": {
+   "name": "B",
+   "email": "b@x.com",
+   "password": "abc123",
+   "role": "zzz"
+  },
+  "status": 400,
+  "body": {
+   "error": "Role inválido"
+  }
+ },
+ {
+  "request": "POST /login",
+  "sent": {
+   "email": "joao@email.com",
+   "password": "1234"
+  },
+  "status": 200,
+  "body": {
+   "message": "Login realizado com sucesso",
+   "token": "fake-jwt-token-1",
+   "user": {
+    "active": true,
+    "created_at": "<ts>",
+    "email": "joao@email.com",
+    "id": 1,
+    "name": "João Silva",
+    "password": "81dc9bdb52d04dc20036dbd8313ed055",
+    "role": "admin"
+   }
+  }
+ },
+ {
+  "request": "POST /login",
+  "sent": {
+   "email": "ana@x.com",
+   "password": "abc123"
+  },
+  "status": 200,
+  "body": {
+   "message": "Login realizado com sucesso",
+   "token": "fake-jwt-token-4",
+   "user": {
+    "active": true,
+    "created_at": "<ts>",
+    "email": "ana@x.com",
+    "id": 4,
+    "name": "Ana",
+    "password": "e99a18c428cb38d5f260853678922e03",
+    "role": "user"
+   }
+  }
+ },
+ {
+  "request": "POST /login",
+  "sent": {
+   "email": "ana@x.com",
+   "password": "errada"
+  },
+  "status": 401,
+  "body": {
+   "error": "Credenciais inválidas"
+  }
+ },
+ {
+  "request": "POST /login",
+  "sent": {
+   "email": "zz@x.com",
+   "password": "abc"
+  },
+  "status": 401,
+  "body": {
+   "error": "Credenciais inválidas"
+  }
+ },
+ {
+  "request": "POST /login",
+  "sent": {
+   "email": "ana@x.com"
+  },
+  "status": 400,
+  "body": {
+   "error": "Email e senha são obrigatórios"
+  }
+ },
+ {
+  "request": "PUT /users/4",
+  "sent": {
+   "name": "Ana 2",
+   "password": "nova1",
+   "active": false
+  },
+  "status": 200,
+  "body": {
+   "active": false,
+   "created_at": "<ts>",
+   "email": "ana@x.com",
+   "id": 4,
+   "name": "Ana 2",
+   "password": "3bc340da2adeac26295e0d41f3a35b83",
+   "role": "user"
+  }
+ },
+ {
+  "request": "PUT /users/4",
+  "sent": {
+   "email": "joao@email.com"
+  },
+  "status": 409,
+  "body": {
+   "error": "Email já cadastrado"
+  }
+ },
+ {
+  "request": "PUT /users/4",
+  "sent": {
+   "email": "zzz"
+  },
+  "status": 400,
+  "body": {
+   "error": "Email inválido"
+  }
+ },
+ {
+  "request": "PUT /users/4",
+  "sent": {
+   "role": "zzz"
+  },
+  "status": 400,
+  "body": {
+   "error": "Role inválido"
+  }
+ },
+ {
+  "request": "PUT /users/4",
+  "sent": {
+   "password": "a"
+  },
+  "status": 400,
+  "body": {
+   "error": "Senha muito curta"
+  }
+ },
+ {
+  "request": "PUT /users/999",
+  "sent": {
+   "name": "x"
+  },
+  "status": 404,
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ {
+  "request": "POST /login",
+  "sent": {
+   "email": "ana@x.com",
+   "password": "nova1"
+  },
+  "status": 403,
+  "body": {
+   "error": "Usuário inativo"
+  }
+ },
+ {
+  "request": "GET /categories",
+  "sent": null,
+  "status": 200,
+  "body": [
+   {
+    "color": "#3498db",
+    "created_at": "<ts>",
+    "description": "Tarefas de backend",
+    "id": 1,
+    "name": "Backend",
+    "task_count": 7
+   },
+   {
+    "color": "#2ecc71",
+    "created_at": "<ts>",
+    "description": "Tarefas de frontend",
+    "id": 2,
+    "name": "Frontend",
+    "task_count": 1
+   },
+   {
+    "color": "#e74c3c",
+    "created_at": "<ts>",
+    "description": "Tarefas de infraestrutura",
+    "id": 3,
+    "name": "DevOps",
+    "task_count": 2
+   },
+   {
+    "color": "#e67e22",
+    "created_at": "<ts>",
+    "description": "Correção de bugs",
+    "id": 4,
+    "name": "Bug",
+    "task_count": 1
+   }
+  ]
+ },
+ {
+  "request": "POST /categories",
+  "sent": {
+   "name": "Docs"
+  },
+  "status": 201,
+  "body": {
+   "color": "#000000",
+   "created_at": "<ts>",
+   "description": "",
+   "id": 5,
+   "name": "Docs"
+  }
+ },
+ {
+  "request": "POST /categories",
+  "sent": {
+   "color": "#fff"
+  },
+  "status": 400,
+  "body": {
+   "error": "Nome é obrigatório"
+  }
+ },
+ {
+  "request": "PUT /categories/5",
+  "sent": {
+   "name": "Docs 2",
+   "color": "#111111"
+  },
+  "status": 200,
+  "body": {
+   "color": "#111111",
+   "created_at": "<ts>",
+   "description": "",
+   "id": 5,
+   "name": "Docs 2"
+  }
+ },
+ {
+  "request": "PUT /categories/999",
+  "sent": {
+   "name": "x"
+  },
+  "status": 404,
+  "body": {
+   "error": "Categoria não encontrada"
+  }
+ },
+ {
+  "request": "DELETE /categories/5",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "message": "Categoria deletada"
+  }
+ },
+ {
+  "request": "DELETE /categories/5",
+  "sent": null,
+  "status": 404,
+  "body": {
+   "error": "Categoria não encontrada"
+  }
+ },
+ {
+  "request": "GET /reports/summary",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "generated_at": "<ts>",
+   "overdue": {
+    "count": 2,
+    "tasks": [
+     {
+      "days_overdue": 3,
+      "due_date": "<ts>",
+      "id": 1,
+      "title": "Implementar autenticação JWT"
+     },
+     {
+      "days_overdue": 1,
+      "due_date": "<ts>",
+      "id": 4,
+      "title": "Corrigir bug no filtro de busca"
+     }
+    ]
+   },
+   "overview": {
+    "total_categories": 4,
+    "total_tasks": 11,
+    "total_users": 4
+   },
+   "recent_activity": {
+    "tasks_completed_last_7_days": 2,
+    "tasks_created_last_7_days": 11
+   },
+   "tasks_by_priority": {
+    "critical": 2,
+    "high": 4,
+    "low": 2,
+    "medium": 3,
+    "minimal": 0
+   },
+   "tasks_by_status": {
+    "cancelled": 1,
+    "done": 2,
+    "in_progress": 2,
+    "pending": 6
+   },
+   "user_productivity": [
+    {
+     "completed_tasks": 1,
+     "completion_rate": 20.0,
+     "total_tasks": 5,
+     "user_id": 1,
+     "user_name": "João Silva"
+    },
+    {
+     "completed_tasks": 0,
+     "completion_rate": 0.0,
+     "total_tasks": 3,
+     "user_id": 2,
+     "user_name": "Maria Santos"
+    },
+    {
+     "completed_tasks": 1,
+     "completion_rate": 33.33,
+     "total_tasks": 3,
+     "user_id": 3,
+     "user_name": "Pedro Oliveira"
+    },
+    {
+     "completed_tasks": 0,
+     "completion_rate": 0,
+     "total_tasks": 0,
+     "user_id": 4,
+     "user_name": "Ana 2"
+    }
+   ]
+  }
+ },
+ {
+  "request": "GET /reports/user/1",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "statistics": {
+    "cancelled": 0,
+    "completion_rate": 20.0,
+    "done": 1,
+    "high_priority": 3,
+    "in_progress": 0,
+    "overdue": 2,
+    "pending": 4,
+    "total_tasks": 5
+   },
+   "user": {
+    "email": "joao@email.com",
+    "id": 1,
+    "name": "João Silva"
+   }
+  }
+ },
+ {
+  "request": "GET /reports/user/999",
+  "sent": null,
+  "status": 404,
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ {
+  "request": "DELETE /users/2",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "message": "Usuário deletado com sucesso"
+  }
+ },
+ {
+  "request": "DELETE /users/2",
+  "sent": null,
+  "status": 404,
+  "body": {
+   "error": "Usuário não encontrado"
+  }
+ },
+ {
+  "request": "GET /tasks/stats",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "cancelled": 1,
+   "completion_rate": 25.0,
+   "done": 2,
+   "in_progress": 0,
+   "overdue": 2,
+   "pending": 5,
+   "total": 8
+  }
+ },
+ {
+  "request": "GET /reports/summary",
+  "sent": null,
+  "status": 200,
+  "body": {
+   "generated_at": "<ts>",
+   "overdue": {
+    "count": 2,
+    "tasks": [
+     {
+      "days_overdue": 3,
+      "due_date": "<ts>",
+      "id": 1,
+      "title": "Implementar autenticação JWT"
+     },
+     {
+      "days_overdue": 1,
+      "due_date": "<ts>",
+      "id": 4,
+      "title": "Corrigir bug no filtro de busca"
+     }
+    ]
+   },
+   "overview": {
+    "total_categories": 4,
+    "total_tasks": 8,
+    "total_users": 3
+   },
+   "recent_activity": {
+    "tasks_completed_last_7_days": 2,
+    "tasks_created_last_7_days": 8
+   },
+   "tasks_by_priority": {
+    "critical": 2,
+    "high": 2,
+    "low": 2,
+    "medium": 2,
+    "minimal": 0
+   },
+   "tasks_by_status": {
+    "cancelled": 1,
+    "done": 2,
+    "in_progress": 0,
+    "pending": 5
+   },
+   "user_productivity": [
+    {
+     "completed_tasks": 1,
+     "completion_rate": 20.0,
+     "total_tasks": 5,
+     "user_id": 1,
+     "user_name": "João Silva"
+    },
+    {
+     "completed_tasks": 1,
+     "completion_rate": 33.33,
+     "total_tasks": 3,
+     "user_id": 3,
+     "user_name": "Pedro Oliveira"
+    },
+    {
+     "completed_tasks": 0,
+     "completion_rate": 0,
+     "total_tasks": 0,
+     "user_id": 4,
+     "user_name": "Ana 2"
+    }
+   ]
+  }
+ },
+ {
+  "request": "GET /nao-existe",
+  "sent": null,
+  "status": 404,
+  "body": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n"
+ }
+]

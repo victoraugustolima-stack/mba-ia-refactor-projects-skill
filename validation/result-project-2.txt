@@ -1,0 +1,7 @@
+DIFF  DELETE /api/users/1  
+        body: 'Usuário deletado, mas as matrículas e pagamentos ficaram sujos no banco.' -> 'Usuário deletado'
+DIFF  DELETE /api/users/999  
+        status: 200 -> 404
+        body: 'Usuário deletado, mas as matrículas e pagamentos ficaram sujos no banco.' -> 'Usuário não encontrado'
+
+10/12 respostas idênticas ao original; 2 com diferença
