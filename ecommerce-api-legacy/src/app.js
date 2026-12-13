@@ -1,14 +1,28 @@
-const express = require('express');
-const AppManager = require('./AppManager');
-const { config } = require('./utils');
+const { loadSettings } = require('./config/settings');
+const { createApp } = require('./createApp');
+const { openDatabase } = require('./models/database');
+const { initializeSchema } = require('./models/schema');
+const { hashPassword } = require('./services/passwordService');
+const { createLogger } = require('./utils/logger');
 
-const app = express();
-app.use(express.json());
+async function start() {
+    const settings = loadSettings();
+    const logger = createLogger(settings.logLevel);
+    const database = await openDatabase(settings.databasePath);
+    await initializeSchema(database, hashPassword);
 
-const manager = new AppManager();
-manager.initDb();
-manager.setupRoutes(app);
+    if (!settings.adminToken) {
+        logger.warn('ADMIN_TOKEN não definido: relatório financeiro e exclusão de usuários estão sem proteção');
+    }
 
-app.listen(config.port, () => {
-    console.log(`Frankenstein LMS rodando na porta ${config.port}...`);
-});
+    const server = createApp({ settings, database, logger }).listen(settings.port, () => {
+        logger.info(`Frankenstein LMS rodando na porta ${server.address().port}...`);
+    });
+}
+
+if (require.main === module) {
+    start().catch((err) => {
+        process.stderr.write(`Falha ao iniciar: ${err.stack}\n`);
+        process.exitCode = 1;
+    });
+}
