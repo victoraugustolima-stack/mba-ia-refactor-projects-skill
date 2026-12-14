@@ -308,12 +308,12 @@ git worktree add ../legado 6d1ce62
 for p in code-smells-project ecommerce-api-legacy task-manager-api; do cp -R $p/.claude ../legado/$p/; done
 ```
 
-Depois, em cada projeto:
+Depois, a partir da raiz deste repositório, em cada projeto:
 
 ```bash
-cd ../legado/code-smells-project && claude "/refactor-arch --report ../reports/audit-project-1.md"
-cd ../legado/ecommerce-api-legacy && claude "/refactor-arch --report ../reports/audit-project-2.md"
-cd ../legado/task-manager-api && claude "/refactor-arch --report ../reports/audit-project-3.md"
+(cd ../legado/code-smells-project && claude "/refactor-arch --report ../reports/audit-project-1.md")
+(cd ../legado/ecommerce-api-legacy && claude "/refactor-arch --report ../reports/audit-project-2.md")
+(cd ../legado/task-manager-api && claude "/refactor-arch --report ../reports/audit-project-3.md")
 ```
 
 A skill mostra a análise e o relatório e para em `Proceed with refactoring (Phase 3)? [y/n]`. Para usar em
@@ -331,7 +331,7 @@ Suba a aplicação com banco novo em um terminal e rode o verificador em outro, 
 **Projeto 1**
 
 ```bash
-cd code-smells-project && rm -f loja.db && pip install -r requirements.txt && ADMIN_TOKEN=teste PORT=5201 python app.py
+cd code-smells-project && rm -f loja.db && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && ADMIN_TOKEN=teste PORT=5201 .venv/bin/python app.py
 ```
 ```bash
 ADMIN_TOKEN=teste python3 validation/contract_check.py compare code-smells-project http://127.0.0.1:5201 validation/baseline-project-1.json
@@ -355,7 +355,7 @@ docker run --rm -p 3000:3000 -v "$PWD/ecommerce-api-legacy":/src:ro node:24-book
 **Projeto 3**
 
 ```bash
-cd task-manager-api && rm -f instance/tasks.db && pip install -r requirements.txt && python seed.py && PORT=5203 python app.py
+cd task-manager-api && rm -f instance/tasks.db && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python seed.py && PORT=5203 .venv/bin/python app.py
 ```
 ```bash
 python3 validation/contract_check.py compare task-manager-api http://127.0.0.1:5203 validation/baseline-project-3.json
